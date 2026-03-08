@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Women's Day Love Letter</title>
+
+<style>
+body{
+margin:0;
+overflow:hidden;
+background:linear-gradient(135deg,#1a0033,#3b0066);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:Georgia,serif;
+color:white;
+text-align:center;
+}
+
+/* bintang */
+.star{
+position:fixed;
+width:2px;
+height:2px;
+background:white;
+animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:0.2;}
+to{opacity:1;}
+}
+
+/* tombol */
+button{
+padding:12px 25px;
+border:none;
+border-radius:25px;
+background:#ff7eb3;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+/* surat */
+.letter{
+position:fixed;
+width:320px;
+background:#fff8f0;
+color:#333;
+padding:25px;
+box-shadow:0 10px 25px rgba(0,0,0,0.4);
+border-radius:10px;
+display:none;
+animation:openLetter 1s ease;
+line-height:1.6;
+}
+
+@keyframes openLetter{
+from{
+transform:scale(0.3);
+opacity:0;
+}
+to{
+transform:scale(1);
+opacity:1;
+}
+}
+
+/* hati jatuh */
+.heart{
+position:fixed;
+top:-10px;
+font-size:22px;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+to{transform:translateY(110vh);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div>
+
+<h1>💖 Happy Women's Day 💖</h1>
+<p>For the most special girl in my life</p>
+
+<button onclick="showLetter()">Click for Love Message 💌</button>
+
+</div>
+
+<div class="letter" id="letter">
+
+<b>My Beautiful Love 💖</b><br><br>
+
+Happy Women's Day to the most amazing girl in my life.  
+You are strong, kind, beautiful, and incredibly special to me.  
+
+Every moment with you makes my life brighter.  
+Your smile can turn my worst day into the best one.  
+
+Thank you for always being there for me and filling my life with happiness.  
+
+I’m so lucky to have you.  
+I love you today, tomorrow, and forever. 💖  
+
+<br><br>
+— From someone who loves you deeply
+
+</div>
+
+<script>
+
+/* bintang */
+for(let i=0;i<120;i++){
+let star=document.createElement("div");
+star.className="star";
+star.style.left=Math.random()*100+"vw";
+star.style.top=Math.random()*100+"vh";
+document.body.appendChild(star);
+}
+
+/* tampilkan surat */
+function showLetter(){
+document.getElementById("letter").style.display="block";
+setInterval(createHeart,300);
+}
+
+/* hati jatuh */
+function createHeart(){
+const heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💖";
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(Math.random()*3+2)+"s";
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove();},5000);
+}
+
+</script>
+
+</body>
+</html>
